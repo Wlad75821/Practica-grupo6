@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+
 using namespace std;
 
 class Doctor
@@ -21,4 +22,6 @@ public:
     int getId();
     string getNombre();
     string getEspecialidad();
+
+    void verDatos();
 };

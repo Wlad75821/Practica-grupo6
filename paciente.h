@@ -1,7 +1,5 @@
 #pragma once
 #include <string>
-#include <iostream>
-
 using namespace std;
 
 class Paciente
@@ -15,20 +13,16 @@ private:
 
 public:
 
-   
     Paciente();
-    Paciente(int nid, string ncedula, string ncorreo, string nnombre, int nedad);
-    Paciente(string ncedula, string ncorreo, string nnombre, int nedad);
-
-    
+    Paciente(int id, string cedula, string correo, string nombre, int edad);
     ~Paciente();
 
     
-    void setId(int nid);
-    void setCedula(string ncedula);
-    void setCorreo(string ncorreo);
-    void setNombre(string nnombre);
-    void setEdad(int nedad);
+    void setId(int id);
+    void setCedula(string cedula);
+    void setCorreo(string correo);
+    void setNombre(string nombre);
+    void setEdad(int edad);
 
     
     int getId();
@@ -37,6 +31,10 @@ public:
     string getNombre();
     int getEdad();
 
-  
+    
+    string ingresar();
     bool actualizarEdad(int nuevaEdad);
+    bool eliminar(int idBuscado);
+
+    void verDatos();
 };

@@ -1,25 +1,26 @@
 #include "Diagnostico.h"
+#include <iostream>
 
+using namespace std;
 
-Diagnostico::Diagnostico() {}
-
-
-Diagnostico::Diagnostico(string f, string e, string t)
-{
-    fecha = f;
-    enfermedad = e;
-    tratamiento = t;
+Diagnostico::Diagnostico() {
+    enfermedad = "";
+    descripcion = "";
 }
 
+Diagnostico::Diagnostico(string enfermedad, string descripcion) {
+    this->enfermedad = enfermedad;
+    this->descripcion = descripcion;
+}
 
-Diagnostico::~Diagnostico() {}
+void Diagnostico::setEnfermedad(string enfermedad) { this->enfermedad = enfermedad; }
+void Diagnostico::setDescripcion(string descripcion) { this->descripcion = descripcion; }
 
-
-void Diagnostico::setFecha(string f) { fecha = f; }
-void Diagnostico::setEnfermedad(string e) { enfermedad = e; }
-void Diagnostico::setTratamiento(string t) { tratamiento = t; }
-
-
-string Diagnostico::getFecha() { return fecha; }
 string Diagnostico::getEnfermedad() { return enfermedad; }
-string Diagnostico::getTratamiento() { return tratamiento; }
+string Diagnostico::getDescripcion() { return descripcion; }
+
+void Diagnostico::verDatos() {
+
+    cout << "Enfermedad: " << enfermedad << endl;
+    cout << "Descripcion: " << descripcion << endl;
+}

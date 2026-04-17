@@ -1,88 +1,72 @@
 #include <iostream>
-#include <locale.h>
+#include <ctime>
+#include <cstdlib>
+
 #include "Paciente.h"
-#include "Diagnostico.h"
-#include "Medicamento.h"
 #include "Doctor.h"
-#include "Cita.h"
+#include "Diagnostico.h"
+#include "Tratamiento.h"
 #include "Hospital.h"
 
 using namespace std;
 
-int main()
-{
-    setlocale(LC_ALL, "spanish");
+int main() {
 
-    cout << "Practica de Clases y Objetos\n\n";
+    srand(time(NULL));
 
-   
-    cout << "Informacion Paciente\n";
+    Paciente p;
+    Doctor d;
+    Diagnostico diag;
+    Tratamiento t;
+    Hospital h;
 
-    Paciente p1(1, "1714032719", "paola@gmail.com", "Paola", 23);
+    p.setCedula("1234567890");
+    p.setCorreo("Juan.Perez@gmail.com");
+    p.setNombre("Juan Perez");
+    p.setEdad(20);
 
-    cout << "ID:" << p1.getId()
-        << " Nombre:" << p1.getNombre()
-        << " Edad:" << p1.getEdad() << endl;
+    d.setId(1);
+    d.setNombre("Dr. Martinez");
+    d.setEspecialidad("Medico general");
 
-    cout << "\nActualizando edad...\n";
+    diag.setEnfermedad("Gripe");
+    diag.setDescripcion("Infeccion respiratoria");
 
-    if (p1.actualizarEdad(30))
-        cout << "Edad actualizada correctamente\n";
-    else
-        cout << "ERROR edad invalida\n";
+    t.setMedicamento("Paracetamol");
+    t.setDosis("500mg");
 
-    cout << "Edad actual: " << p1.getEdad() << endl;
+    h.setNombre("Hospital UPS");
+    h.setDireccion("Moran Valverde");
 
+    cout << "DATOS INICIALES" << endl;
 
-    
-    cout << "\nInformacion Diagnostico\n";
+    p.verDatos();
+    d.verDatos();
+    diag.verDatos();
+    t.verDatos();
+    h.verDatos();
 
-    Diagnostico d1("10/06/2026", "Gripe", "Paracetamol");
+    cout << endl << "INGRESAR PACIENTE" << endl;
+    p.ingresar();
+    p.verDatos();
 
-    cout << "Fecha:" << d1.getFecha()
-        << " Enfermedad:" << d1.getEnfermedad()
-        << " Tratamiento:" << d1.getTratamiento() << endl;
+    int edad;
+    cout << endl << "Nueva edad: ";
+    cin >> edad;
 
+    p.actualizarEdad(edad);
 
-    cout << "\nInformacion Medicamento\n";
+    cout << endl << "DESPUES DE ACTUALIZAR EDAD" << endl;
+    p.verDatos();
 
-    Medicamento m1("Paracetamol", 2027, 50, 20);
+    int idEliminar;
+    cout << endl << "Ingrese ID para eliminar: ";
+    cin >> idEliminar;
 
-    cout << "Nombre:" << m1.getNombre()
-        << " Caducidad:" << m1.getFechaCaducidad()
-        << " Disponibilidad:" << m1.getDisponibilidad()
-        << " Cantidad:" << m1.getCantidad() << endl;
+    p.eliminar(idEliminar);
 
-
-    
-    cout << "\nInformacion Doctor\n";
-
-    Doctor doc1(10, "Carlos Perez", "Medico general");
-
-    cout << "ID:" << doc1.getId()
-        << " Nombre:" << doc1.getNombre()
-        << " Especialidad:" << doc1.getEspecialidad() << endl;
-
-
-    
-    cout << "\nInformacion Cita\n";
-
-    Cita c1("15/06/2026", "10:30", "Chequeo general");
-
-    cout << "Fecha:" << c1.getFecha()
-        << " Hora:" << c1.getHora()
-        << " Motivo:" << c1.getMotivo() << endl;
-
-
-    
-    cout << "\nInformacion Hospital\n";
-
-    Hospital h1("Hospital General UPS ", "Moran Valverde", "0959096450");
-
-    cout << "Nombre:" << h1.getNombre()
-        << " Direccion:" << h1.getDireccion()
-        << " Telefono:" << h1.getTelefono() << endl;
-
+    cout << endl << "DESPUES DE ELIMINAR" << endl;
+    p.verDatos();
 
     return 0;
 }

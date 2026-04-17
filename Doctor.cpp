@@ -1,6 +1,13 @@
 #include "Doctor.h"
+#include <iostream>
 
-Doctor::Doctor() {}
+using namespace std;
+
+Doctor::Doctor() {
+    id = 0;
+    nombre = "";
+    especialidad = "";
+}
 
 Doctor::Doctor(int id, string nombre, string especialidad)
 {
@@ -18,3 +25,11 @@ void Doctor::setEspecialidad(string especialidad) { this->especialidad = especia
 int Doctor::getId() { return id; }
 string Doctor::getNombre() { return nombre; }
 string Doctor::getEspecialidad() { return especialidad; }
+
+void Doctor::verDatos() {
+
+    cout << "ID Doctor: " << id << endl;
+    cout << "Nombre: " << nombre << endl;
+    cout << "Especialidad: " << especialidad << endl;
+
+}

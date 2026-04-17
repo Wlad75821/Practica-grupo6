@@ -1,26 +1,23 @@
 #pragma once
 #include <string>
-
 using namespace std;
 
-class Diagnostico
-{
+class Diagnostico {
+
 private:
-    string fecha;
     string enfermedad;
-    string tratamiento;
+    string descripcion;
 
 public:
 
     Diagnostico();
-    Diagnostico(string f, string e, string t);
-    ~Diagnostico();
+    Diagnostico(string enfermedad, string descripcion);
 
-    void setFecha(string f);
-    void setEnfermedad(string e);
-    void setTratamiento(string t);
+    void setEnfermedad(string enfermedad);
+    void setDescripcion(string descripcion);
 
-    string getFecha();
     string getEnfermedad();
-    string getTratamiento();
+    string getDescripcion();
+
+    void verDatos();
 };

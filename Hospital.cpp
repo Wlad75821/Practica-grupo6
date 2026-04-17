@@ -1,20 +1,27 @@
 #include "Hospital.h"
+#include <iostream>
 
-Hospital::Hospital() {}
+using namespace std;
 
-Hospital::Hospital(string nombre, string direccion, string telefono)
-{
-    this->nombre = nombre;
-    this->direccion = direccion;
-    this->telefono = telefono;
+Hospital::Hospital() {
+    nombre = "";
+    direccion = "";
 }
 
-Hospital::~Hospital() {}
+Hospital::Hospital(string nombre, string direccion) {
+
+    this->nombre = nombre;
+    this->direccion = direccion;
+}
 
 void Hospital::setNombre(string nombre) { this->nombre = nombre; }
 void Hospital::setDireccion(string direccion) { this->direccion = direccion; }
-void Hospital::setTelefono(string telefono) { this->telefono = telefono; }
 
 string Hospital::getNombre() { return nombre; }
 string Hospital::getDireccion() { return direccion; }
-string Hospital::getTelefono() { return telefono; }
+
+void Hospital::verDatos() {
+
+    cout << "Hospital: " << nombre << endl;
+    cout << "Direccion: " << direccion << endl;
+}
