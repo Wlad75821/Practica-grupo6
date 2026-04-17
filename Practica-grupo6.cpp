@@ -12,7 +12,7 @@ using namespace std;
 
 int main() {
 
-    srand(time(NULL));
+    srand((unsigned int)time(NULL));
 
     Paciente p;
     Doctor d;
@@ -38,7 +38,27 @@ int main() {
     h.setNombre("Hospital UPS");
     h.setDireccion("Moran Valverde");
 
+
+  
     cout << "DATOS INICIALES" << endl;
+    p.verDatos();
+
+
+    
+    int edad;
+    cout << endl << "Nueva edad: ";
+    cin >> edad;
+
+    p.actualizarEdad(edad);
+
+    cout << endl << "DATOS ACTUALIZADOS" << endl;
+    p.verDatos();
+
+
+    
+    cout << endl << "PACIENTE INGRESADO" << endl;
+
+    p.ingresar();
 
     p.verDatos();
     d.verDatos();
@@ -46,19 +66,8 @@ int main() {
     t.verDatos();
     h.verDatos();
 
-    cout << endl << "INGRESAR PACIENTE" << endl;
-    p.ingresar();
-    p.verDatos();
 
-    int edad;
-    cout << endl << "Nueva edad: ";
-    cin >> edad;
-
-    p.actualizarEdad(edad);
-
-    cout << endl << "DESPUES DE ACTUALIZAR EDAD" << endl;
-    p.verDatos();
-
+    
     int idEliminar;
     cout << endl << "Ingrese ID para eliminar: ";
     cin >> idEliminar;
