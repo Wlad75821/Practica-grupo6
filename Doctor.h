@@ -1,26 +1,24 @@
 #pragma once
 #include <string>
+#include "Persona.h"
 
 using namespace std;
 
-class Doctor
+class Doctor : public Persona
 {
 private:
     int id;
-    string nombre;
     string especialidad;
 
 public:
+
     Doctor();
     Doctor(int id, string nombre, string especialidad);
-    ~Doctor();
 
     void setId(int id);
-    void setNombre(string nombre);
     void setEspecialidad(string especialidad);
 
     int getId();
-    string getNombre();
     string getEspecialidad();
 
     void verDatos();

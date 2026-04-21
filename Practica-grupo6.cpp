@@ -1,7 +1,4 @@
 #include <iostream>
-#include <ctime>
-#include <cstdlib>
-
 #include "Paciente.h"
 #include "Doctor.h"
 #include "Diagnostico.h"
@@ -12,70 +9,71 @@ using namespace std;
 
 int main() {
 
-    srand((unsigned int)time(NULL));
+    Paciente paciente;
+    Doctor doctor;
+    Diagnostico diagnostico;
+    Tratamiento tratamiento;
+    Hospital hospital;
 
-    Paciente p;
-    Doctor d;
-    Diagnostico diag;
-    Tratamiento t;
-    Hospital h;
+    paciente.setId(0);
+    paciente.setCedula("1234567890");
+    paciente.setCorreo("Juan.Perez@gmail.com");
+    paciente.setNombre("Juan Perez");
+    paciente.setEdad(20);
 
-    p.setCedula("1234567890");
-    p.setCorreo("Juan.Perez@gmail.com");
-    p.setNombre("Juan Perez");
-    p.setEdad(20);
+   
+    doctor.setId(1);
+    doctor.setNombre("Dr. Martinez");
+    doctor.setEspecialidad("Medico general");
 
-    d.setId(1);
-    d.setNombre("Dr. Martinez");
-    d.setEspecialidad("Medico general");
+    
+    diagnostico.setEnfermedad("Gripe");
+    diagnostico.setDescripcion("Infeccion respiratoria");
 
-    diag.setEnfermedad("Gripe");
-    diag.setDescripcion("Infeccion respiratoria");
+    tratamiento.setMedicamento("Paracetamol");
+    tratamiento.setDosis("500mg");
 
-    t.setMedicamento("Paracetamol");
-    t.setDosis("500mg");
+    hospital.setNombre("Hospital UPS");
+    hospital.setDireccion("Moran Valverde");
 
-    h.setNombre("Hospital UPS");
-    h.setDireccion("Moran Valverde");
+    
+    paciente.setDiagnostico(diagnostico);
+    paciente.setTratamiento(tratamiento);
+    hospital.setDoctor(&doctor);
 
+ 
+
+    cout << "DATOS INICIALES" << endl;
+
+    cout << "ID: " << paciente.getId() << endl;
+    cout << "Cedula: " << paciente.getCedula() << endl;
+    cout << "Correo: " << paciente.getCorreo() << endl;
+    cout << "Nombre: " << paciente.getNombre() << endl;
+    cout << "Edad: " << paciente.getEdad() << endl;
+
+    cout << endl;
+
+    int nuevaEdad;
+
+    cout << "Nueva edad: ";
+    cin >> nuevaEdad;
+
+    if (paciente.actualizarEdad(nuevaEdad)) {
+        cout << "Edad actualizada correctamente" << endl;
+    }
+    else {
+        cout << "Edad no valida" << endl;
+    }
+
+    cout << endl;
 
   
-    cout << "DATOS INICIALES" << endl;
-    p.verDatos();
 
+    cout << "PACIENTE INGRESADO" << endl;
 
-    
-    int edad;
-    cout << endl << "Nueva edad: ";
-    cin >> edad;
-
-    p.actualizarEdad(edad);
-
-    cout << endl << "DATOS ACTUALIZADOS" << endl;
-    p.verDatos();
-
-
-    
-    cout << endl << "PACIENTE INGRESADO" << endl;
-
-    p.ingresar();
-
-    p.verDatos();
-    d.verDatos();
-    diag.verDatos();
-    t.verDatos();
-    h.verDatos();
-
-
-    
-    int idEliminar;
-    cout << endl << "Ingrese ID para eliminar: ";
-    cin >> idEliminar;
-
-    p.eliminar(idEliminar);
-
-    cout << endl << "DESPUES DE ELIMINAR" << endl;
-    p.verDatos();
+    paciente.ingresar();
+    paciente.verDatos();
+    hospital.verDatos();
 
     return 0;
 }

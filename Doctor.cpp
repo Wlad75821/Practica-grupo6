@@ -3,28 +3,31 @@
 
 using namespace std;
 
-Doctor::Doctor() {
+Doctor::Doctor() : Persona() {
     id = 0;
-    nombre = "";
     especialidad = "";
 }
 
-Doctor::Doctor(int id, string nombre, string especialidad)
-{
+Doctor::Doctor(int id, string nombre, string especialidad) : Persona(nombre) {
     this->id = id;
-    this->nombre = nombre;
     this->especialidad = especialidad;
 }
 
-Doctor::~Doctor() {}
+void Doctor::setId(int id) {
+    this->id = id;
+}
 
-void Doctor::setId(int id) { this->id = id; }
-void Doctor::setNombre(string nombre) { this->nombre = nombre; }
-void Doctor::setEspecialidad(string especialidad) { this->especialidad = especialidad; }
+void Doctor::setEspecialidad(string especialidad) {
+    this->especialidad = especialidad;
+}
 
-int Doctor::getId() { return id; }
-string Doctor::getNombre() { return nombre; }
-string Doctor::getEspecialidad() { return especialidad; }
+int Doctor::getId() {
+    return id;
+}
+
+string Doctor::getEspecialidad() {
+    return especialidad;
+}
 
 void Doctor::verDatos() {
 

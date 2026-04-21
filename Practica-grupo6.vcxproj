@@ -145,6 +145,7 @@
     <ClCompile Include="Hospital.cpp" />
     <ClCompile Include="medicamento.cpp" />
     <ClCompile Include="paciente.cpp" />
+    <ClCompile Include="Persona.cpp" />
     <ClCompile Include="Practica-grupo6.cpp" />
     <ClCompile Include="Tratamiento.cpp" />
   </ItemGroup>
@@ -155,6 +156,7 @@
     <ClInclude Include="Hospital.h" />
     <ClInclude Include="medicamento.h" />
     <ClInclude Include="paciente.h" />
+    <ClInclude Include="Persona.h" />
     <ClInclude Include="Tratamiento.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

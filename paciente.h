@@ -1,40 +1,42 @@
 #pragma once
 #include <string>
+#include "Persona.h"
+#include "Diagnostico.h"
+#include "Tratamiento.h"
+
 using namespace std;
 
-class Paciente
+class Paciente : public Persona
 {
 private:
+
     int id;
     string cedula;
     string correo;
-    string nombre;
     int edad;
+
+    Diagnostico diagnostico;     // COMPOSICION
+    Tratamiento tratamiento;     // COMPOSICION
 
 public:
 
     Paciente();
-    Paciente(int id, string cedula, string correo, string nombre, int edad);
-    ~Paciente();
 
-    
     void setId(int id);
     void setCedula(string cedula);
     void setCorreo(string correo);
-    void setNombre(string nombre);
     void setEdad(int edad);
 
-    
     int getId();
     string getCedula();
     string getCorreo();
-    string getNombre();
     int getEdad();
 
-    
+    void setDiagnostico(Diagnostico d);
+    void setTratamiento(Tratamiento t);
+
     string ingresar();
     bool actualizarEdad(int nuevaEdad);
-    bool eliminar(int idBuscado);
 
     void verDatos();
 };
